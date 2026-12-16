@@ -1,0 +1,74 @@
+
+# Fortnite 44.00 — CL 61384392, UE 6.0.0
+
+[[versions]]
+name = "44.00"
+chunk_label = "FortniteClient-Win64-Shipping.exe"
+cl = 61384392
+ue_version = "6.0.0"
+compiler = "Clang 23.1.7"
+exe_sha256 = "932ec75f149c8f93b0b91fceb77523d2d07f40e3fd6096bd1052a5074aca3eeb"
+exe_size_mb = 473
+image_base = "0x140000000"  # standard preferred base
+notes = """
+"""
+
+[versions.rvas]
+# UControlChannel::ReceivedBunch — control-channel bunch dispatcher
+# Discovery: ASCII FName literal "UControlChannel::ReceivedBunch NotifyControlMessage"
+#   at .rdata RVA 0x16348170 → ONE LEA xref in .text at RVA 0x042AFD01 → .pdata
+#   lookup yields function [0x042AE6BC .. 0x042B0056] (6554 bytes).
+# Prologue: 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC 18 02 00 00
+#   = 8 register pushes + SUB RSP 0x218 + MOVAPS saves
+# Relocatable bytes: 19 before first SIMD MOVAPS. is hookable with 12 byte MOV RAX; JMP RAX
+ucontrolchannel_receivedbunch = "0x042AE6BC"
+ucontrolchannel_receivedbunch_fname_literal_rva = "0x16348170"
+ucontrolchannel_receivedbunch_xref_rva = "0x042AFD01"
+
+# AOnlineBeaconClient::SetEncryptionData — receives FEncryptionData (AES key + token basically)
+# Discovery: same body as UE 6.0 source OnlineBeaconClient.cpp:267. References
+#   CVarNetAllowEncryption + 3× 16-byte copies
+# Prologue: 56 57 48 83 EC 28 48 89 D6 48 89 CF
+#   = PUSH RSI/RDI + SUB RSP 0x28 + MOV RSI,RDX + MOV RDI,RCX (which is just the classical ue metod)
+# gets triggered 3times per matchmaking (one per beacon type: party, spectator, matchmaking)
+# Each of call delivers 32 byte AES-256 key and EncryptionToken Identifier
+aonlinebeaconclient_setencryptiondata = "0x0D317EA4"
+
+[versions.finbunch_layout]
+# UE 6.0 shipping FInBunch field offsets
+# FInBunch : FNetBitReader : FBitReader : FArchive
+# sizeof(FInBunch) = 0xE8 = 232 bytes
+vtable = "0x00"
+engine_net_ver = "0x40"   # u32 constant 522
+game_net_ver = "0x44"     # u32 constant 1018
+buffer_data = "0x88"       # uint8* bit payload
+buffer_array_num = "0x90"  # i32 bytes
+buffer_array_max = "0x94"  # i32
+num_bits = "0x98"          # i64 total bits
+pos_bits = "0xA0"          # i64 (always 0 at entry)
+package_map = "0xA8"
+extended_error = "0xB0"
+packet_id = "0xB8"
+next_bunch = "0xC0"
+connection = "0xC8"        # UNetConnection*
+ch_index = "0xD0"          # i32 (0 which for control channel)
+ch_name_comp = "0xD4"      # FName comparison index (0x24564FFB = "Control")
+ch_sequence_or_name_number = "0xDC"
+flags_byte_1 = "0xE0"      # bOpen/bClose/bReliable/bPartial/...
+flags_byte_2 = "0xE1"      # bHasMustBeMappedGUIDs/bPartialCustomExportsFinal/bIgnoreRPCs
+close_reason = "0xE2"
+sizeof = "0xE8"
+
+[versions.net_config]
+# UNet encryption / wire-format constants
+magic_header_value = 1110    # net.MagicHeader CVar 10bit pre AES header
+magic_header_bits = 4
+session_id_bits = 2
+client_id_bits = 3
+handshake_bit = 1
+iv_bytes = 12
+auth_tag_bytes = 16
+
+# ============================================================================
+# Future versions — add entries here as encountered.
+# ...
