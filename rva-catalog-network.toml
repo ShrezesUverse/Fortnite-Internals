@@ -18,7 +18,7 @@ ucontrolchannel_receivedbunch = "0x042AE6BC"
 ucontrolchannel_receivedbunch_fname_literal_rva = "0x16348170"
 ucontrolchannel_receivedbunch_xref_rva = "0x042AFD01"
 
-# AOnlineBeaconClient::SetEncryptionData — receives FEncryptionData (AES key + token basically)
+# AOnlineBeaconClient::SetEncryptionData, receives FEncryptionData (AES key + token basically)
 # Discovery: same body as UE 6.0 source OnlineBeaconClient.cpp:267. References
 #   CVarNetAllowEncryption + 3× 16-byte copies
 # Prologue: 56 57 48 83 EC 28 48 89 D6 48 89 CF
