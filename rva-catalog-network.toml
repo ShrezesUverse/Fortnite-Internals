@@ -14,13 +14,6 @@ notes = """
 """
 
 [versions.rvas]
-# UControlChannel::ReceivedBunch — control-channel bunch dispatcher
-# Discovery: ASCII FName literal "UControlChannel::ReceivedBunch NotifyControlMessage"
-#   at .rdata RVA 0x16348170 → ONE LEA xref in .text at RVA 0x042AFD01 → .pdata
-#   lookup yields function [0x042AE6BC .. 0x042B0056] (6554 bytes).
-# Prologue: 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC 18 02 00 00
-#   = 8 register pushes + SUB RSP 0x218 + MOVAPS saves
-# Relocatable bytes: 19 before first SIMD MOVAPS. is hookable with 12 byte MOV RAX; JMP RAX
 ucontrolchannel_receivedbunch = "0x042AE6BC"
 ucontrolchannel_receivedbunch_fname_literal_rva = "0x16348170"
 ucontrolchannel_receivedbunch_xref_rva = "0x042AFD01"
