@@ -1,3 +1,10 @@
+# Fortnite 30.40
+
+UWorld::ServerTravel = "0x06BAEA1C"
+UPendingNetGame::SendInitialJoin = "0x06B6E944"
+AOnlineBeaconClient::SendInitialJoin = "0x06DBACF0"
+DelMar_RootLevel = "0x10CF3F08"  # sentinel literal
+?listen = "0x10485A98"  # sentinel literal
 
 # Fortnite 44.00 / CL 61384392, UE 6.0.0
 
