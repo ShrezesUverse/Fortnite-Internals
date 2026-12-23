@@ -11,6 +11,7 @@ exe_size_mb = 304
 image_base = "0x140000000"  # standard preferred base
 notes = """
 """
+
 [versions.rvas]
 UWorld::ServerTravel = "0x06BAEA1C"
 UPendingNetGame::SendInitialJoin = "0x06B6E944"
@@ -80,6 +81,55 @@ client_id_bits = 3
 handshake_bit = 1
 iv_bytes = 12
 auth_tag_bytes = 16
+
+# ============================================================================
+# Fortnite 44.10 (2026-12-17)
+
+[[versions]]
+name = "44.10"
+chunk_label = "FortniteClient-Win64-Shipping.exe (unpacked)"
+ue_version = "6.0.0"
+exe_sha256_packed = "8cea92f1bafbb4af24bf7196848bc1887ae6e49a56244ae28883f8e805dd0354"
+exe_sha256 = "74563ff63041fd1cd13cb4f5fd9dc143190ac52879a11ed0580ddabe35a697d8"
+exe_size_mb = 482
+image_base = "0x140000000"
+notes = "no code changes"
+
+[versions.rvas]
+ucontrolchannel_receivedbunch = "0x0427BB94"
+uobject_processevent = "0x000802E8"
+uobject_processevent_size = 2531
+uobject_processevent_signature = "41 F6 86 B9 00 00 00 04 74 ?? 48 8B 4B ?? 45 33 C9 45 33 C0 48 8B 01 FF 90 78 01 00 00"
+uactorchannel_receivedbunch = "0x0D525BF0"
+uactorchannel_receivedbunch_size = 836
+
+[versions.finbunch_layout]
+same_as = "44.00"
+
+[versions.ue6_offsets]
+# UObject
+uobject_class = "0x10"
+uobject_name_comp = "0x18"
+uobject_name_num = "0x1C"
+uobject_outer = "0x20"
+
+# UFunction
+ufunction_flags = "0xB8"         #u32 — FUNC_Net* bits for RPC classification
+ufunction_num_parms = "0xBC"     # u8
+ufunction_parms_size = "0xBE"    # u16 bytes
+ufunction_return_offset = "0xC0" # u16
+ufunction_rpc_id = "0xC2"        # u16
+ufunction_func = "0xD8"          # Native func ptr
+
+[versions.net_config]
+same_as = "44.00"
+
+[versions.deployed_dlls]
+ac_hook = { purpose = "stub 27 EOS_AntiCheatClient_* exports", always_on = true }
+bunch_intercept = { purpose = "kick filter via NMT_CloseReason swallow", sentinel = "vf-kick-filter.enable" }
+actor_channel_intercept = { purpose = "actor-channel RPC capture", sentinel = "vf-actor-kick-filter.enable" }
+process_event_hook = { purpose = "universal RPC dispatch filter", sentinel = "vf-pe-swallow.enable", log_all_sentinel = "vf-pe-log-all.enable" }
+telemetry_filter = { purpose = "simplehardware shield and session scrub", always_on = true }
 
 # ============================================================================
 # Future versions mb
