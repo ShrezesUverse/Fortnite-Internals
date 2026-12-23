@@ -1,4 +1,16 @@
-# Fortnite 30.40
+# Fortnite 30.40 / CL 35235494, UE 5.5.0
+
+[[versions]]
+name = "30.40"
+chunk_label = "FortniteClient-Win64-Shipping.exe"
+cl = 35235494
+ue_version = "5.5.0"
+compiler = "MSVC 14.38.33130"
+exe_sha256 = "idk"
+exe_size_mb = 304
+image_base = "0x140000000"  # standard preferred base
+notes = """
+"""
 
 UWorld::ServerTravel = "0x06BAEA1C"
 UPendingNetGame::SendInitialJoin = "0x06B6E944"
