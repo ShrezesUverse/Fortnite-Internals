@@ -11,7 +11,7 @@ exe_size_mb = 304
 image_base = "0x140000000"  # standard preferred base
 notes = """
 """
-
+[versions.rvas]
 UWorld::ServerTravel = "0x06BAEA1C"
 UPendingNetGame::SendInitialJoin = "0x06B6E944"
 AOnlineBeaconClient::SendInitialJoin = "0x06DBACF0"
